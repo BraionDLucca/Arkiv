@@ -44,7 +44,7 @@ export default function Login() {
         setIsSubmitting(true);
 
         try {
-            const data = await apiRequest("auth/login/", {
+            const data = await apiRequest("auth/token/", {
                 method: "POST",
                 body: JSON.stringify({
                     email: formData.email.trim(),
@@ -55,8 +55,8 @@ export default function Login() {
             // Confirma se a resposta possui o token esperado.
             if (
                 !data ||
-                typeof data.token !== "string" ||
-                !data.token.trim()
+                typeof data.access !== "string" ||
+                !data.access.trim()
             ) {
                 setError(
                     "O servidor não retornou uma autenticação válida."
@@ -65,7 +65,7 @@ export default function Login() {
             }
 
             // Registra o JWT no contexto global.
-            login(data.token);
+            login(data.access);
 
             setSuccess("Login realizado com sucesso!");
 
