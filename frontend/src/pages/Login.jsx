@@ -44,7 +44,7 @@ export default function Login() {
         setIsSubmitting(true);
 
         try {
-            const data = await apiRequest("auth/token/", {
+            const data = await apiRequest("/auth/token/", {
                 method: "POST",
                 body: JSON.stringify({
                     email: formData.email.trim(),
