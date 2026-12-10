@@ -50,8 +50,6 @@ function App() {
 
                                         <Route path="/planos/:studyPlanId/modulos" element={<ModulesPage />} />
 
-                                        <Route path="/criar-plano" element={<CreateStudyPlan />} />
-
                                         <Route
                                             path="/planos/:studyPlanId/modulos/:moduleId/capitulos/:chapterId/conteudo"
                                             element={<ChapterContent />}
