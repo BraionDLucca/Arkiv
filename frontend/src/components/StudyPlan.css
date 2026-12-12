@@ -1,0 +1,153 @@
+.study-plan-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    max-width: 30rem;
+}
+
+.banner {
+    position: relative;
+    border-radius: 20px 20px 0px 0px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 16 / 9;
+    max-height: 370px;
+}
+
+.banner-img {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    max-height: 370px;
+    object-fit: cover;
+    object-position: center;
+    transition: var(--transition);
+    opacity: 0%;
+}
+
+.loaded {
+    opacity: 100%;
+}
+
+.save-button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0;
+}
+
+.banner:hover .save-button {
+    opacity: 1;
+}
+
+.study-plan {
+    max-width: 657px;
+    cursor: pointer;
+    border-radius: 20px;
+    background-color: var(--bg-light);
+    box-shadow: 0px 1px 4px var(--gray);
+    transition: var(--transition);
+}
+
+.study-plan:hover {
+    transform: scale(1.015);
+}
+
+.study-plan-card-content {
+    border-radius: 0px 0px 20px 20px;
+    border-top: none;
+    transition: var(--transition);
+    margin: 0px;
+    padding: 2rem;
+}
+
+.study-plan-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+    white-space: normal; /* permite quebrar linha */
+    overflow-wrap: break-word; /* quebra palavras longas */
+    word-wrap: break-word; /* compatibilidade com navegadores antigos */
+}
+
+.study-plan-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
+    gap: 0.5rem;
+}
+
+.description {
+    text-align: justify;
+    text-justify: inter-word;
+    margin: 0;
+    margin-top: 20px;
+    line-height: 1.5rem;
+}
+
+.study-plan-footer {
+    width: 100%;
+    max-width: 657px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 10px;
+}
+
+.author, .study-plan-feedback {
+    border-radius: 100px;
+    background-color: var(--bg-light);
+    height: 2.6rem;
+    padding: 0.5rem;
+    font-size: 0.93rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.author {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: fit-content;
+    white-space: nowrap;
+}
+
+.author span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#author-avatar {
+    height: var(--avatar-medium);
+}
+
+.study-plan-feedback {
+    color: var(--gray-dark);
+}
+
+img.study-plan-feedback-item {
+    max-width: var(--icon-small);
+}
+
+#rating {
+    margin-right: 0.5rem;
+}
+
+/* Tablet */
+@media (max-width: 780px) {
+
+    .save-button {
+        opacity: 100;
+    }
+}
+
+@media (max-width: 390px) {
+
+    .study-plan-card-content {
+        padding: 1.5rem;
+    }
+}
+
