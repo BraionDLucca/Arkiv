@@ -52,7 +52,7 @@ export default function RecommendedList({ tags, plano_id }) {
 
                     <StudyPlan key={plano.id}
                         plano_id={plano.id}
-                        bannerSrc={`/${plano.imagem_url}`}
+                        bannerSrc={`${plano.imagem_url}`}
                         title={plano.titulo}
                         tags={plano.tags}
                         description={plano.descricao}
