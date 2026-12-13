@@ -1,6 +1,6 @@
 import { apiRequest } from "../services/api.js";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./RegisterLogin.css";
 import Button from "../components/Button";
 import { useAuth } from "../contexts/AuthContext.jsx";
@@ -11,7 +11,13 @@ export default function Login() {
 
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const navigate = useNavigate();
+    const navigate = useNavigate()
+    const location = useLocation()
+
+    // Recupera o caminho armazenado pelo ProtectedRoute. Caso o
+    // usuário acesse o login diretamente, sem tentar acessar
+    // uma rota protegida, ele será direcionado para "/".
+    const from = location.state?.from?.pathname || "/"
 
     const [mostrarSenha, setMostrarSenha] = useState(false)
 
@@ -71,7 +77,7 @@ export default function Login() {
 
             // Recupera a página solicitada anteriormente,
             // caso o usuário tenha sido redirecionado ao login.
-            navigate("/", { replace: true });
+            navigate(from, { replace: true });
 
         } catch (err) {
             console.error(
